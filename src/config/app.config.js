@@ -4,7 +4,7 @@ export const APP_CONFIG = {
   "emoji": "🎓",
   "icon": "GraduationCap",
   "defaultTheme": "light",
-  "defaultLoginRoute": "/student/login"
+  "defaultLoginRoute": "/login"
 };
 
 export const AUTH_PROFILES = [
