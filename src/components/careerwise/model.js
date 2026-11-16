@@ -27,6 +27,7 @@ export const FIELDS = {
  admissionTrackers_c:['Name','student_c','institution_c','course_c','applicationDeadline_c','entranceExamDate_c','counsellingDate_c','admissionStatus_c','documentsChecklist_c','scholarshipDeadline_c','notes_c'],
  counsellingNotes_c:['Name','student_c','counsellor_c','sessionDate_c','communicationRating_c','confidenceRating_c','motivationRating_c','careerClarityRating_c','genuineInterestRating_c','parentInfluenceRating_c','observations_c','careerPathwaysRecommended_c','reportFinalized_c'],
  verificationQueue_c:['Name','recordType_c','source_c','dateDiscovered_c','previousValue_c','newValue_c','verifiedBy_c','verificationStatus_c','notes_c']
+,costPlans_c:['Name','student_c','institution_c','courseYears_c','expenses_c','annualCost_c','totalCost_c']
 };
 export const money = v => v === null || v === undefined || v === '' ? 'Unavailable' : new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v));
 export const date = v => v ? new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric'}).format(new Date(v)) : 'Not verified';
