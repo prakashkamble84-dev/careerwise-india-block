@@ -39,13 +39,46 @@ export const toArray = v => Array.isArray(v) ? v : typeof v === 'string' && v ? 
 export const idOf = v => v?.Id ?? v;
 export const sampleNotice = 'DEMO DATA — VERIFY BEFORE USE. Live institution, fee, scholarship and admission information is not connected.';
 export const caveat = 'Potentially aligned based on available evidence. Verify with a qualified counsellor; the final decision remains yours.';
-export const scholarshipMatch = (r,s) => {
- if(r.verificationStatus_c === 'Expired' || (days(r.applicationClosingDate_c) ?? 1) < 0) return 'Not Currently Eligible';
- if(!s) return 'Potential Match — Verify';
- if(r.state_c && r.state_c !== 'All India' && r.state_c !== s.domicileState_c) return 'Not Currently Eligible';
- if(r.genderRequirement_c === 'Female Only' && s.gender_c !== 'Female') return 'Not Currently Eligible';
- if(r.genderRequirement_c === 'Male Only' && s.gender_c !== 'Male') return 'Not Currently Eligible';
- return 'Potential Match — Verify';
+export const ELIGIBILITY = {
+ potential: 'Potentially eligible',
+ notEligible: 'Not eligible based on known criteria',
+ insufficient: 'Insufficient information',
+};
+export const scholarshipEligibility = (r,s) => {
+ const satisfied=[], unmet=[], missing=[], unverified=[];
+ const known = v => v !== null && v !== undefined && v !== '';
+ if(r.verificationStatus_c !== 'Verified') unverified.push(`Scheme information is marked "${r.verificationStatus_c ?? 'Needs Verification'}"; confirm on the official source.`);
+ if(!known(r.lastVerifiedDate_c)) unverified.push('No last-verified date is recorded.');
+ const closing = days(r.applicationClosingDate_c);
+ if(closing === null) unverified.push('Application deadline is not recorded.');
+ else if(closing < 0) unmet.push(`Application closed on ${date(r.applicationClosingDate_c)}.`);
+ if(r.state_c && r.state_c !== 'All India') {
+  if(!s) missing.push('Domicile state (add it to your student profile).');
+  else if(!known(s.domicileState_c)) missing.push('Domicile state (add it to your student profile).');
+  else if(s.domicileState_c === r.state_c) satisfied.push(`Domicile in ${r.state_c}.`);
+  else unmet.push(`Requires domicile in ${r.state_c}; your profile lists ${s.domicileState_c}.`);
+ }
+ if(r.genderRequirement_c && r.genderRequirement_c !== 'Any') {
+  const required = r.genderRequirement_c === 'Female Only' ? 'Female' : r.genderRequirement_c === 'Male Only' ? 'Male' : null;
+  if(required) {
+   if(!s || !known(s.gender_c)) missing.push('Gender (add it to your student profile, only if you are comfortable sharing it).');
+   else if(s.gender_c === required) satisfied.push(`Meets the ${r.genderRequirement_c.toLowerCase()} criterion.`);
+   else unmet.push(`Scheme criterion is ${r.genderRequirement_c.toLowerCase()}.`);
+  } else unverified.push(`Gender requirement "${r.genderRequirement_c}" needs confirmation with the provider.`);
+ }
+ ['academicRequirement_c','incomeRequirement_c','courseRequirement_c'].forEach(k => {
+  if(!known(r[k])) unverified.push(`${k.replace('_c','').replace(/([A-Z])/g,' $1').toLowerCase()} is not recorded for this scheme.`);
+ });
+ if(!known(s?.academicStrengths_c) && !known(s?.overallPercentage_c)) missing.push('Academic performance (add your marks to your profile).');
+ if(known(r.incomeRequirement_c)) unverified.push('The profile does not store household income, so the income ceiling is not checked. Confirm your family income against the scheme rules.');
+ let status;
+ if(unmet.length) status = ELIGIBILITY.notEligible;
+ else if(missing.length) status = ELIGIBILITY.insufficient;
+ else status = ELIGIBILITY.potential;
+ const explanation = unmet.length ? `Known criteria are not met: ${unmet.join(' ')}`
+  : missing.length ? 'Add the missing profile information to check the known criteria. Unknown scheme criteria still need confirmation with the provider.'
+  : 'No known criterion is failed. This is not an award decision; confirm every criterion with the provider.';
+ return {status,satisfied,unmet,missing,unverified,explanation};
 };
 export const alignmentFor = (domain,assessments=[]) => {
  const completed = MODULES.filter(m => assessments.some(a => a.assessmentType_c === m && a.completedOn_c));
