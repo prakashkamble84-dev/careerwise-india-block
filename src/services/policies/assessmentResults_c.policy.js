@@ -1,0 +1,5 @@
+import { admin, own, childVisible, childWritable } from './access';
+export const select = (record,user,store) => { if (!user) return false; return admin(user) || (childVisible(record,user,store) && (user.profile !== 'Parent_c' || (record.parentInfluenceFlag_c && own(record,user)))); };
+export const insert = (record,user,store) => { if (!user) return false; return childWritable(record,user,store) || (user.profile === 'Parent_c' && record.parentInfluenceFlag_c === true && record.assessmentType_c === 'Career Motivation' && childVisible(record,user,store)); };
+export const update = (record,user,store) => { if (!user) return false; return childWritable(record,user,store) || (user.profile === 'Parent_c' && own(record,user) && childVisible(record,user,store)); };
+export const remove = (record,user,store) => { if (!user) return false; return childWritable(record,user,store); };

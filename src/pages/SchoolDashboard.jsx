@@ -1,0 +1,9 @@
+import { useFetch } from '@/hooks/useFetch';
+import { Page, Panel, State, Stats, Notice, ActionLink } from '@/components/careerwise/Surface';
+import { metrics, countBucket } from '@/components/careerwise/data';
+export const route={path:'/school',layout:'owner',access:"profile === 'School_c'"};
+export const nav={label:'School Overview',icon:'School',profiles:['School_c'],order:10};
+export default function SchoolDashboard(){
+ const {data,loading,error,run:refreshSummary}=useFetch(()=>metrics('studentProfiles_c',[countBucket('visible')]),[]);
+ return <Page title="School career programme" subtitle="Discover. Explore. Decide. Prepare. Transition."><State loading={loading} error={error} retry={refreshSummary}><Stats items={[[ 'Authorized student records',data?.visible],['Cohort completion','Unavailable'],['Career explorations','Unavailable'],['Tracked applications','Unavailable']]}/><Panel className="mt-6"><h2 className="font-heading text-2xl">Protect students. Review cohorts, not children.</h2><p className="mt-3 max-w-2xl text-muted-foreground">No class batches are connected yet. The current data model does not link students to schools, so individual profiles and assessment responses are not exposed here.</p><div className="mt-6 grid gap-3 md:grid-cols-5">{[['Class 8','Discover'],['Class 9','Explore'],['Class 10','Decide'],['Class 11','Prepare'],['Class 12','Transition']].map(([c,s])=><div key={c} className="rounded-lg border border-border bg-muted p-4"><p className="text-sm text-muted-foreground">{c}</p><h3 className="mt-2 font-heading text-xl">{s}</h3><p className="mt-3 text-xs text-muted-foreground">No connected cohort</p></div>)}</div></Panel><Notice>Batch creation, school-specific assessment assignment and anonymized cohort reporting require an explicit school membership relationship. No synthetic programme statistics are shown.</Notice><ActionLink to="/search" secondary>Explore the education catalogue</ActionLink></State></Page>;
+}

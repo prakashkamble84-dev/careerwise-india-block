@@ -1,0 +1,11 @@
+import { Link } from 'react-router-dom';
+import { useProfile } from '@/hooks/useProfile';
+import { getProfileMeta } from '@/services/userPermissions';
+import ThemeToggle from '@/components/ThemeToggle';
+import ApperIcon from '@/components/ApperIcon';
+import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuItem } from '@/components/ui/dropdown-menu';
+export default function UserMenu({user,initials,displayName,logout}) {
+ const {profile}=useProfile(); const meta=getProfileMeta(profile);
+ return <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" aria-label="Open account menu" className="min-h-11 gap-3 rounded-lg px-2 hover:bg-muted"><span className="flex h-8 w-8 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground">{initials}</span><span className="hidden max-w-36 truncate text-sm md:block">{displayName}</span><ApperIcon name="ChevronDown" className="h-4 w-4"/></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-72 rounded-xl border-border bg-popover p-2 shadow-lg"><DropdownMenuLabel><p className="font-semibold">{displayName}</p><p className="mt-1 truncate text-xs font-normal text-muted-foreground">{user?.Email ?? user?.emailAddress ?? user?.email}</p><p className="mt-1 text-xs font-normal text-primary">{meta?.label}</p></DropdownMenuLabel><DropdownMenuSeparator/><DropdownMenuLabel className="text-xs text-muted-foreground">Appearance</DropdownMenuLabel><div className="px-2 pb-2"><ThemeToggle className="w-full justify-between"/></div><DropdownMenuSeparator/><DropdownMenuItem asChild><Link to="/settings" className="min-h-11">Settings</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to="/change-password" className="min-h-11">Change password</Link></DropdownMenuItem><DropdownMenuItem asChild><Link to="/admissions" className="min-h-11">Admission tracker</Link></DropdownMenuItem>{meta?.canManageTeam && <DropdownMenuItem asChild><Link to="/settings?tab=team" className="min-h-11">Team and members</Link></DropdownMenuItem>}<DropdownMenuSeparator/><DropdownMenuItem onSelect={logout} className="min-h-11 text-destructive focus:text-destructive">Sign out</DropdownMenuItem></DropdownMenuContent></DropdownMenu>;
+}

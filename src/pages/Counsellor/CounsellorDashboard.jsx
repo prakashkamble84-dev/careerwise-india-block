@@ -1,0 +1,13 @@
+import { useState } from 'react';
+import { useFetch } from '@/hooks/useFetch';
+import { Input } from '@/components/ui/input';
+import { Page, Panel, State, Stats, ActionLink, Notice } from '@/components/careerwise/Surface';
+import { rows, contains, metrics, countBucket, eq, relativeMatch, and } from '@/components/careerwise/data';
+export const route={path:'/counsellor',layout:'owner',access:"profile === 'Counsellor_c'"};
+export const nav={label:'My Students',icon:'Users',profiles:['Counsellor_c'],order:10};
+export default function CounsellorDashboard(){
+ const [search,setSearch]=useState('');
+ const {data,loading,error,run:refreshStudents}=useFetch(()=>rows('studentProfiles_c',{filter:search?contains('Name',search):undefined,size:25}),[search]);
+ const {data:stats,error:statsError,run:refreshStats}=useFetch(()=>metrics('counsellingNotes_c',[countBucket('draft',eq('reportFinalized_c',false)),countBucket('final',and(eq('reportFinalized_c',true),relativeMatch('sessionDate_c','this month'))),countBucket('week',relativeMatch('sessionDate_c','this week'))]),[]);
+ return <Page title="Your counselling workspace" subtitle="Review the student, compare the evidence, and keep uncertainty visible."><Stats items={[[ 'Assigned profiles',data?.total],['Draft reviews',stats?.draft],['Finalized this month',stats?.final],['Sessions this week',stats?.week]]}/><Panel><label htmlFor="student-search" className="text-sm font-semibold">Find a student</label><Input id="student-search" className="mt-2 min-h-11 max-w-xl bg-background" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search assigned students"/></Panel><State loading={loading} error={error || statsError} retry={()=>{refreshStudents();refreshStats();}} empty={!data?.rows.length?'No students assigned yet. Contact your administrator.':false}><div className="space-y-4">{(data?.rows ?? []).map(s=><Panel key={s.Id} className="border-l-4 border-l-ring"><div className="flex flex-wrap items-center justify-between gap-4"><div><h2 className="font-heading text-xl">{s.Name}</h2><p className="mt-2 text-sm text-muted-foreground">{s.currentClass_c} · {s.board_c} · {s.state_c}</p></div><ActionLink to={`/counsellor/students/${s.Id}`} secondary>Review evidence</ActionLink></div></Panel>)}</div></State><Notice>A validated technical-test bank is not connected. Record observations and recommendations in each student’s workspace; never substitute a demo exercise for a technical assessment.</Notice></Page>;
+}
