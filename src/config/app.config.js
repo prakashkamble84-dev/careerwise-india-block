@@ -12,7 +12,7 @@ export const AUTH_PROFILES = [
     "key": "superadmin",
     "name": "SuperAdmin_c",
     "label": "Super Admin",
-    "profileSlug": "superadmin",
+    "profileSlug": "|e+34llwWEqwOxlxJebD1nO4iFbbkfJbL3eiAE0Vj2Fg=",
     "authPage": {
       "subtitle": "Data verification and platform management",
       "loginTitle": "Super Admin Login",
@@ -42,7 +42,7 @@ export const AUTH_PROFILES = [
     "key": "admin",
     "name": "Admin_c",
     "label": "Admin",
-    "profileSlug": "admin",
+    "profileSlug": "|e+34llwWEqwOxlxJebD1nD+yyuGhwXKl/J19Qs79Yu4=",
     "authPage": {
       "subtitle": "Platform administration",
       "loginTitle": "Admin Login",
@@ -68,7 +68,7 @@ export const AUTH_PROFILES = [
     "key": "counsellor",
     "name": "Counsellor_c",
     "label": "Career Counsellor",
-    "profileSlug": "counsellor",
+    "profileSlug": "|e+34llwWEqwOxlxJebD1nMgDqTB0yOD3F2FWS/XUcL0=",
     "authPage": {
       "subtitle": "Career counsellor portal",
       "loginTitle": "Counsellor Login",
@@ -94,7 +94,7 @@ export const AUTH_PROFILES = [
     "key": "student",
     "name": "Student_c",
     "label": "Student",
-    "profileSlug": "student",
+    "profileSlug": "|e+34llwWEqwOxlxJebD1nMMOs6IXs/agYRKIGa2WufI=",
     "authPage": {
       "subtitle": "Your career and education planning hub",
       "loginTitle": "Student Login",
@@ -120,7 +120,7 @@ export const AUTH_PROFILES = [
     "key": "parent",
     "name": "Parent_c",
     "label": "Parent / Guardian",
-    "profileSlug": "parent",
+    "profileSlug": "|e+34llwWEqwOxlxJebD1nP4enl5LsVxgxbq474Wl9hM=",
     "authPage": {
       "subtitle": "Support your child's career planning",
       "loginTitle": "Parent Login",
@@ -146,7 +146,7 @@ export const AUTH_PROFILES = [
     "key": "school",
     "name": "School_c",
     "label": "School / Institution",
-    "profileSlug": "school",
+    "profileSlug": "|e+34llwWEqwOxlxJebD1nEJ6fv2BDKVzUTCkn6IzQOM=",
     "authPage": {
       "subtitle": "School career programme dashboard",
       "loginTitle": "School Login",
