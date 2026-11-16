@@ -16,6 +16,7 @@ export const VERIFY = ['Verified','Needs Verification','Outdated','Expired','Inf
 export const QUEUE_STATUS = ['Pending','Verified','Rejected','Needs More Info'];
 export const RECORD_TYPES = ['Scholarship','Institution','Course','Career','Admission Deadline','Fee Information','Eligibility','Other'];
 export const ADMISSION = ['Planning','Applied','Entrance Pending','Result Awaited','Counselling','Admitted','Withdrawn'];
+export const INSTITUTION_TYPES = 'University,Engineering College,Medical College,Law College,Arts and Science College,Polytechnic,ITI,Skill Centre,Management Institute,Design Institute,Other'.split(',');
 export const FIELDS = {
  studentProfiles_c:['Name','Owner','dateOfBirth_c','gender_c','state_c','district_c','city_c','pincode_c','domicileState_c','preferredLanguage_c','currentClass_c','board_c','schoolName_c','overallPercentage_c','class10Percentage_c','class12Percentage_c','academicStrengths_c','academicDifficulties_c','annualBudget_c','totalBudget_c','hostelRequired_c','linkedParent_c','assignedCounsellor_c'],
  assessmentResults_c:['Name','student_c','assessmentType_c','score_c','rawResponses_c','completedOn_c','aptitudeNumerical_c','aptitudeLogical_c','aptitudeVerbal_c','aptitudeSpatial_c','interestDomains_c','skillCommunication_c','skillDigitalLiteracy_c','skillCoding_c','workPreference_c','careerMotivation_c','parentInfluenceFlag_c'],

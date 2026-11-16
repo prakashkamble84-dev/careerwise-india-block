@@ -7,10 +7,10 @@ const parseExpenses = v => { try { const o = JSON.parse(v || '{}'); return o && 
 function CompareRow({ label, values }) {
  return <tr className="border-b border-border"><th className="p-3 text-left font-medium">{label}</th>{values.map((v, i) => <td key={i} className="p-3 tabular-nums">{v}</td>)}</tr>;
 }
-export default function CostPlans({ expenses, duration, annual }) {
+export default function CostPlans({ expenses, duration, annual, initialInstitutionId }) {
  const [name, setName] = useState('');
  const [studentId, setStudentId] = useState('');
- const [institutionId, setInstitutionId] = useState('');
+ const [institutionId, setInstitutionId] = useState(initialInstitutionId ?? '');
  const [selected, setSelected] = useState([]);
  const [saving, setSaving] = useState(false);
  const students = useRows('studentProfiles_c');
