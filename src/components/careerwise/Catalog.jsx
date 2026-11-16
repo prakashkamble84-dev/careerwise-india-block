@@ -25,9 +25,12 @@ export default function Catalog({kind}) {
   if(search)filters.push(kind==='scholarships'?or(contains('Name',search),contains('provider_c',search)):contains('Name',search));
   if(filter)filters.push(eq(cfg.filter,filter));
   if(state)filters.push(eq('state_c',state));
-  const r=await rows(cfg.table,{filter:filters.length?and(...filters):undefined,size,sort:kind==='scholarships'?(sort==='Amount'?'amountPerYear_c':'applicationClosingDate_c'):kind==='colleges' && sort==='Fees'?'annualFees_c':'Name',desc:sort==='Amount'});
-  if(kind==='colleges' && sort!=='Fees')r.rows.sort((a,b)=>FUNDING.indexOf(a.fundingType_c)-FUNDING.indexOf(b.fundingType_c));
-  return r;
+  const govFirst=kind==='colleges' && sort!=='Fees';
+  const r=await rows(cfg.table,{filter:filters.length?and(...filters):undefined,size:govFirst?200:size,sort:kind==='scholarships'?(sort==='Amount'?'amountPerYear_c':'applicationClosingDate_c'):kind==='colleges' && sort==='Fees'?'annualFees_c':'Name',desc:sort==='Amount'});
+  if(!govFirst) return r;
+  const tier=v=>{const i=FUNDING.indexOf(v);return i<0?FUNDING.length:i;};
+  const ordered=[...r.rows].sort((a,b)=>tier(a.fundingType_c)-tier(b.fundingType_c) || String(a.Name).localeCompare(String(b.Name)));
+  return {...r,rows:ordered.slice(0,size),hasMore:ordered.length>size || r.hasMore};
  },[kind,search,filter,state,size,sort]);
  const {data:stats,error:statsError,run:refreshStats}=useFetch(()=>metrics(cfg.table,[countBucket('total'),countBucket('highlight',kind==='colleges'?or(eq('fundingType_c',FUNDING[0]),eq('fundingType_c',FUNDING[1]),eq('fundingType_c',FUNDING[2])):eq('verificationStatus_c','Verified'))]),[kind]);
  const items=(data?.rows ?? []).filter(r=>kind!=='careers' || view!=='My Matches' || (matches?.rows ?? []).some(m=>String(idOf(m.career_c))===String(r.Id)));
