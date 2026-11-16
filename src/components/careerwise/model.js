@@ -30,6 +30,7 @@ export const FIELDS = {
 ,costPlans_c:['Name','student_c','institution_c','courseYears_c','expenses_c','annualCost_c','totalCost_c']
 ,institutionCourses_c:['Name','institution_c','course_c','admissionRequirements_c','officialSource_c','verificationStatus_c','lastVerifiedDate_c']
 ,verificationAudit_c:['Name','queueItem_c','targetTable_c','targetRecordId_c','changes_c','action_c','appliedBy_c','appliedOn_c']
+,scholarshipApplications_c:['Name','student_c','scholarship_c','applicationStatus_c','documentChecklist_c','reminderDate_c','submittedOn_c','notes_c']
 };
 export const money = v => v === null || v === undefined || v === '' ? 'Unavailable' : new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v));
 export const date = v => v ? new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric'}).format(new Date(v)) : 'Not verified';
