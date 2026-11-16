@@ -106,7 +106,7 @@ function Header() {
         </nav>
         <div className="flex items-center gap-3">
           <Button asChild className="hidden md:inline-flex">
-            <Link to={APP_CONFIG.defaultLoginRoute}>Sign in</Link>
+            <Link to="/login">Sign in</Link>
           </Button>
           <details className="group relative md:hidden">
             <summary className="flex size-10 cursor-pointer list-none items-center justify-center rounded-md border border-border text-foreground hover:bg-accent [&::-webkit-details-marker]:hidden" aria-label="Open menu">
@@ -124,7 +124,7 @@ function Header() {
                 </a>
               ))}
               <Button asChild className="mt-2 w-full">
-                <Link to={APP_CONFIG.defaultLoginRoute}>Sign in</Link>
+                <Link to="/login">Sign in</Link>
               </Button>
             </div>
           </details>
@@ -212,7 +212,7 @@ export default function Welcome() {
           </p>
           <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Button asChild size="lg">
-              <Link to={APP_CONFIG.defaultLoginRoute}>Sign in</Link>
+              <Link to="/login">Sign in</Link>
             </Button>
             <a href="#how-it-works" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
               See how it works
@@ -278,7 +278,7 @@ export default function Welcome() {
               Compare your own estimates for every course and institution, then decide with the numbers in front of you.
             </p>
             <Button asChild size="lg" className="mt-8">
-              <Link to={APP_CONFIG.defaultLoginRoute}>Sign in</Link>
+              <Link to="/login">Sign in</Link>
             </Button>
           </div>
         </section>
