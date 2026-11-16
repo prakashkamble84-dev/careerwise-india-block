@@ -47,3 +47,10 @@ export const scholarshipMatch = (r,s) => {
  if(r.genderRequirement_c === 'Male Only' && s.gender_c !== 'Male') return 'Not Currently Eligible';
  return 'Potential Match — Verify';
 };
+export const alignmentFor = (domain,assessments=[]) => {
+ const completed = MODULES.filter(m => assessments.some(a => a.assessmentType_c === m && a.completedOn_c));
+ const missing = MODULES.filter(m => !completed.includes(m));
+ const interested = assessments.some(a => a.assessmentType_c === 'Interest' && (Array.isArray(a.interestDomains_c) ? a.interestDomains_c : String(a.interestDomains_c ?? '').split(',').filter(Boolean)).includes(domain));
+ const level = interested && !missing.length ? ALIGNMENT[0] : interested ? ALIGNMENT[1] : ALIGNMENT[2];
+ return {level,completed,missing};
+};

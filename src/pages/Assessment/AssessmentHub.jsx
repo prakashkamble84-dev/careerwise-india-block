@@ -6,7 +6,7 @@ import TagInput from '@/components/TagInput';
 import { Button } from '@/components/ui/button';
 import ProfileForm from '@/components/careerwise/ProfileForm';
 import { Page, Panel, State, SelectField, TextField, AreaField, Field, TabsBar, Notice, ActionLink } from '@/components/careerwise/Surface';
-import { MODULES, INTERESTS, LEVELS, MOTIVATIONS, ALIGNMENT, toArray } from '@/components/careerwise/model';
+import { MODULES, INTERESTS, LEVELS, MOTIVATIONS, toArray, alignmentFor } from '@/components/careerwise/model';
 import { useStudent, rows, eq, write, writable } from '@/components/careerwise/data';
 export const route={path:'/assessment',layout:'owner',access:"profile === 'Student_c'"};
 export const nav={label:'My Assessment',icon:'ClipboardList',profiles:['Student_c'],order:20};
@@ -43,7 +43,7 @@ export default function AssessmentHub() {
    const [catalogue,matches]=await Promise.all([rows('careers_c',{size:50}),rows('careerMatches_c',{filter:eq('student_c',student.Id),size:50})]);
    const interests=toArray(results?.rows.find(r=>r.assessmentType_c===MODULES[2])?.interestDomains_c);
    const candidates=catalogue.rows.filter(c=>interests.includes(c.careerDomain_c) && !matches.rows.some(m=>String(m.career_c?.Id)===String(c.Id)));
-   if(candidates.length) await write('careerMatches_c','create',candidates.map(c=>({Name:`Explore ${c.Name}`,student_c:student.Id,career_c:c.Id,alignmentLevel_c:ALIGNMENT[2],evidenceSummary_c:`Interest: you selected ${c.careerDomain_c}. This is an exploration suggestion, not an AI suitability verdict.`,missingInformation_c:'Validated aptitude, academic and skills evidence, practical experience and counsellor review are still needed.',exploredExperiment_c:false,savedOn_c:new Date().toISOString()})),()=>navigate('/careers'));
+   if(candidates.length) await write('careerMatches_c','create',candidates.map(c=>{const {level,completed,missing}=alignmentFor(c.careerDomain_c,results?.rows ?? []);return {Name:`Explore ${c.Name}`,student_c:student.Id,career_c:c.Id,alignmentLevel_c:level,evidenceSummary_c:`Interest: you selected ${c.careerDomain_c}. Completed modules: ${completed.join(', ') || 'none yet'}. This is an exploration suggestion, not an AI suitability verdict.`,missingInformation_c:missing.length?`Complete: ${missing.join(', ')}. Validated aptitude, practical experience and counsellor review are still needed.`:'Validated aptitude, practical experience and counsellor review are still needed.',exploredExperiment_c:false,savedOn_c:new Date().toISOString()};}),()=>navigate('/careers'));
    else navigate('/careers');
   }catch(e){const {toast}=await import('sonner');toast.error(e.message);console.error(`career exploration failed: ${e.message}`);}
   setBusy(false);
