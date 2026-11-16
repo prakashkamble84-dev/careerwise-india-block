@@ -26,9 +26,10 @@ export const FIELDS = {
  scholarships_c:['Name','provider_c','providerType_c','state_c','eligibilitySummary_c','academicRequirement_c','incomeRequirement_c','courseRequirement_c','genderRequirement_c','amountPerYear_c','renewalRules_c','applicationStartDate_c','applicationClosingDate_c','applicationMethod_c','officialWebsite_c','officialPortal_c','lastVerifiedDate_c','verificationStatus_c','documents_c'],
  admissionTrackers_c:['Name','student_c','institution_c','course_c','applicationDeadline_c','entranceExamDate_c','counsellingDate_c','admissionStatus_c','documentsChecklist_c','scholarshipDeadline_c','notes_c'],
  counsellingNotes_c:['Name','student_c','counsellor_c','sessionDate_c','communicationRating_c','confidenceRating_c','motivationRating_c','careerClarityRating_c','genuineInterestRating_c','parentInfluenceRating_c','observations_c','careerPathwaysRecommended_c','reportFinalized_c'],
- verificationQueue_c:['Name','recordType_c','source_c','dateDiscovered_c','previousValue_c','newValue_c','verifiedBy_c','verificationStatus_c','notes_c']
+ verificationQueue_c:['Name','recordType_c','source_c','dateDiscovered_c','previousValue_c','newValue_c','verifiedBy_c','verificationStatus_c','notes_c','targetTable_c','targetRecordId_c','proposedChanges_c','appliedOn_c','appliedBy_c']
 ,costPlans_c:['Name','student_c','institution_c','courseYears_c','expenses_c','annualCost_c','totalCost_c']
 ,institutionCourses_c:['Name','institution_c','course_c','admissionRequirements_c','officialSource_c','verificationStatus_c','lastVerifiedDate_c']
+,verificationAudit_c:['Name','queueItem_c','targetTable_c','targetRecordId_c','changes_c','action_c','appliedBy_c','appliedOn_c']
 };
 export const money = v => v === null || v === undefined || v === '' ? 'Unavailable' : new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:0}).format(Number(v));
 export const date = v => v ? new Intl.DateTimeFormat('en-IN',{day:'numeric',month:'short',year:'numeric'}).format(new Date(v)) : 'Not verified';
